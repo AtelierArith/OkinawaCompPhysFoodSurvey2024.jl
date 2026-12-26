@@ -37,7 +37,7 @@
 
         invalid_tomlfile3 = "references/poll/invalid3/Data.toml"
         @test_throws DataFormatError(
-            "Unexpected key(s) Set([\"unexpectedkey\", \"food\"])",
+            "Unexpected key(s) unexpectedkey",
         ) checktomlformat(
             invalid_tomlfile3,
         )

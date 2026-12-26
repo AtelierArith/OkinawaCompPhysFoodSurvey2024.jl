@@ -10,8 +10,9 @@ function checktomlformat(tomlfile::AbstractString)
         value = toml[k]
         isvalid(T, value) || throw(DataFormatError("Invalid value=$(value) found."))
     end
-    ks ⊆ [k for (T, k) in REQUIRED_KEYS] ||
-        throw(DataFormatError("Unexpected key(s) $(setdiff(ks, REQUIRED_KEYS))"))
+    unexpected = sort!(setdiff(collect(ks), last.(REQUIRED_KEYS)))
+    isempty(unexpected) ||
+        throw(DataFormatError("Unexpected key(s) $(join(unexpected, ", "))"))
     for (k, v) in toml
         isempty(v) && throw(
             DataFormatError("The value for key \"$(k)\" is empty. Please add something."),
